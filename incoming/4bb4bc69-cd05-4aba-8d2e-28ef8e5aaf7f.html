@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mengenal Pubertas & Kesehatan Reproduksi</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101827;color:#f4f7fb;font-family:Arial,sans-serif;width:1280px;height:720px;overflow:hidden}
+.app{width:1280px;height:720px;background:#182438;overflow:hidden;display:flex;flex-direction:column}
+header{padding:16px 24px;background:#22334d;display:flex;justify-content:space-between;gap:12px;align-items:center}
+h1{font-size:26px;margin:0}.tag{font-size:12px;color:#b9d5ff;letter-spacing:.08em}
+.stage{position:relative;background:linear-gradient(#9bdcf0 0 65%,#82c98c 65%);height:400px;overflow:hidden;flex-shrink:0}
+.sun{position:absolute;width:76px;height:76px;border-radius:50%;background:#ffe28a;right:9%;top:9%}
+.cloud{position:absolute;background:#fff;border-radius:40px;width:120px;height:35px;top:18%;left:10%;opacity:.9}
+.cloud:before,.cloud:after{content:"";position:absolute;background:#fff;border-radius:50%}
+.cloud:before{width:48px;height:48px;left:18px;top:-22px}.cloud:after{width:58px;height:58px;right:16px;top:-28px}
+.character{position:absolute;bottom:11%;left:50%;width:150px;height:220px}
+.head{position:absolute;top:0;left:37px;width:76px;height:78px;border-radius:48% 48% 45% 45%;background:#c9875c;border:4px solid #593d39}
+.hair{position:absolute;top:-5px;left:34px;width:82px;height:35px;border-radius:50% 50% 20% 20%;background:#302b36;z-index:2}
+.body{position:absolute;top:73px;left:20px;width:110px;height:112px;border-radius:28px 28px 12px 12px;background:#6b75d8;border:4px solid #39426f}
+.arm{position:absolute;top:85px;width:28px;height:90px;border-radius:20px;background:#c9875c;border:3px solid #754d3c;transform-origin:top center}
+.arm.left{left:2px}.arm.right{right:2px}
+.leg{position:absolute;top:175px;width:34px;height:43px;border-radius:10px;background:#34445d}
+.leg.left{left:38px}.leg.right{right:38px}
+.bubble{position:absolute;left:5%;top:8%;max-width:55%;background:#fff;color:#24344a;padding:14px 17px;border-radius:18px;font-weight:bold;font-size:19px;box-shadow:0 5px 18px #31516a55}
+.bubble:after{content:"";position:absolute;bottom:-12px;left:28px;border-width:13px 13px 0;border-style:solid;border-color:#fff transparent transparent}
+.info{padding:18px 28px 6px}.info h2{margin:0 0 8px;color:#a9d9ff;font-size:26px}.info p{line-height:1.55;margin:0;color:#e0e8f2;font-size:18px}
+.progress{height:8px;background:#34445d;margin:16px 28px 0;border-radius:8px;overflow:hidden}
+.bar{height:100%;width:0;background:#8fc8ff}
+footer{padding:12px 28px 16px;color:#aebbd0;font-size:13px;margin-top:auto}
+</style>
+</head>
+<body>
+<div class="app">
+<header><h1>Mengenal Pubertas &amp; Kesehatan Reproduksi</h1><span class="tag">ANIMASI EDUKASI 2D • BAHASA INDONESIA</span></header>
+<div class="stage" id="stage">
+<div class="sun"></div><div class="cloud" id="cloud"></div>
+<div class="bubble" id="bubble">Hai! Yuk belajar mengenal perubahan saat remaja.</div>
+<div class="character" id="character"><div class="hair"></div><div class="head"></div><div class="body" id="charBody"></div><div class="arm left" id="armL"></div><div class="arm right" id="armR"></div><div class="leg left"></div><div class="leg right"></div></div>
+</div>
+<section class="info"><h2 id="title">Selamat datang!</h2><p id="desc">Animasi singkat tentang pubertas, kesehatan reproduksi, privasi tubuh, dan cara menjaga diri.</p></section>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<footer>Materi edukasi umum. Jika memiliki pertanyaan atau kekhawatiran tentang tubuh, bicarakan dengan orang tua/wali atau tenaga kesehatan tepercaya.</footer>
+</div>
+<script>
+const W=1280,H=720,TL={"T":{"total":40}};
+const SCENE_DUR=5;
+const scenes=[
+{title:"Selamat datang!",bubble:"Hai! Yuk belajar mengenal perubahan saat remaja.",desc:"Animasi singkat tentang pubertas, kesehatan reproduksi, privasi tubuh, dan cara menjaga diri.",color:"#6b75d8"},
+{title:"1. Apa itu pubertas?",bubble:"Setiap orang tumbuh dengan waktunya masing-masing.",desc:"Pubertas adalah masa ketika tubuh berkembang dari masa anak-anak menuju dewasa. Waktu dan perubahan yang dialami setiap orang bisa berbeda. Tidak perlu membandingkan diri dengan teman.",color:"#6b75d8"},
+{title:"2. Perubahan saat pubertas",bubble:"Tubuh dan perasaan bisa mengalami perubahan.",desc:"Saat pubertas, tinggi badan, suara, kulit, rambut, dan emosi dapat berubah. Perubahan ini merupakan bagian normal dari pertumbuhan. Jaga kebersihan diri dan istirahat yang cukup.",color:"#d47a62"},
+{title:"3. Mengenal reproduksi",bubble:"Reproduksi berkaitan dengan proses berkembang biak.",desc:"Sistem reproduksi adalah bagian tubuh yang berperan dalam proses reproduksi manusia. Pelajari namanya dari sumber pendidikan dan tenaga kesehatan tepercaya. Setiap pertanyaan boleh disampaikan dengan sopan.",color:"#4f9b91"},
+{title:"4. Privasi dan batasan tubuh",bubble:"Tubuhmu memiliki batasan yang harus dihormati.",desc:"Setiap orang berhak atas privasi dan rasa aman. Tidak seorang pun boleh memaksa menyentuh tubuhmu atau meminta foto pribadi. Kamu boleh berkata tidak, menjauh, dan meminta bantuan orang dewasa tepercaya.",color:"#9a78c9"},
+{title:"5. Menjaga kesehatan",bubble:"Rawat diri dengan kebiasaan sehat.",desc:"Biasakan mandi, mengganti pakaian bersih, menjaga kebersihan area pribadi dengan cara yang lembut, makan beragam makanan bergizi, tidur cukup, dan beraktivitas secara seimbang.",color:"#4e87bd"},
+{title:"6. Informasi yang benar",bubble:"Jangan mudah percaya pada informasi dari internet.",desc:"Cari informasi dari buku pelajaran, guru, orang tua/wali, atau tenaga kesehatan. Jika ada hal yang membuatmu bingung atau tidak nyaman, ceritakan kepada orang dewasa yang kamu percaya.",color:"#c18b48"},
+{title:"Penutup",bubble:"Kenali tubuh, hormati diri sendiri, dan saling menghargai.",desc:"Pubertas adalah proses alami. Setiap orang berhak merasa aman, dihormati, dan mendapatkan informasi kesehatan yang benar. Terima kasih sudah belajar bersama!",color:"#568b75"}
+];
+// 8 scene x 5 detik = 40, sesuaikan total
+TL.T.total=scenes.length*SCENE_DUR;
+const $=id=>document.getElementById(id);
+let lastIndex=-1;
+function renderScene(i){
+  const s=scenes[i];
+  $("title").textContent=s.title;
+  $("bubble").textContent=s.bubble;
+  $("desc").textContent=s.desc;
+  $("charBody").style.background=s.color;
+}
+window.frame=function(t){
+  const total=TL.T.total;
+  const tt=Math.max(0,Math.min(t,total-0.001));
+  const index=Math.floor(tt/SCENE_DUR);
+  const local=tt-index*SCENE_DUR;
+  if(index!==lastIndex){lastIndex=index;renderScene(index)}
+  // Fade masuk tiap scene
+  const fade=Math.min(1,local/0.4);
+  $("bubble").style.opacity=fade;
+  $("title").style.opacity=fade;
+  $("desc").style.opacity=fade;
+  // Karakter napas / goyang + tangan melambai
+  const bob=Math.sin(tt*2.2)*6;
+  $("character").style.transform=`translateX(-50%) translateY(${bob}px)`;
+  $("armL").style.transform=`rotate(${12+Math.sin(tt*2.2)*8}deg)`;
+  $("armR").style.transform=`rotate(${-12-Math.sin(tt*3.2)*22}deg)`;
+  // Awan jalan pelan, muter balik
+  const cloudX=((tt*18)%1400)-160;
+  $("cloud").style.left=cloudX+"px";
+  // Progress bar jalan terus
+  $("bar").style.width=(tt/total*100)+"%";
+};
+window.frame(0);
+// Preview di browser biasa (pas render, ini dimatiin sama render.js)
+let start=performance.now();
+function loop(now){
+  window.frame(((now-start)/1000)%TL.T.total);
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
