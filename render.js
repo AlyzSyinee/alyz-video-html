@@ -1,9 +1,11 @@
 import fs from 'node:fs/promises';
+import { createReadStream } from 'node:fs';
 import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { chromium } from 'playwright';
-import { extract } from 'unzipper';
+import unzipper from 'unzipper';
+const { Extract } = unzipper;
 
 const exec = promisify(execFile);
 const source = process.env.SOURCE_PATH;
@@ -18,7 +20,7 @@ await fs.mkdir(work, { recursive: true });
 await fs.mkdir('output', { recursive: true });
 
 if (source.toLowerCase().endsWith('.zip')) {
-  await fs.createReadStream(input).pipe(extract({ path: work })).promise();
+  await createReadStream(input).pipe(Extract({ path: work })).promise();
 } else {
   await fs.copyFile(input, path.join(work, 'index.html'));
 }
@@ -77,16 +79,33 @@ if (!(declaredDuration > 0)) {
   if (durationMatches.length) declaredDuration = Math.max(...durationMatches);
 }
 
+// Ambil audio base64 dari HTML biar videonya gak bisu
+let audioFile = null;
+const audioMatch = htmlSource.match(/data:audio\/[^;]+;base64,([A-Za-z0-9+/=]+)/);
+if (audioMatch) {
+  audioFile = path.join(work, 'audio.mp3');
+  await fs.writeFile(audioFile, Buffer.from(audioMatch[1], 'base64'));
+  console.log('Audio ketemu, bakal dimasukin ke MP4');
+}
+
 const browser = await chromium.launch({
   headless: true,
-  args: ['--no-sandbox', '--disable-dev-shm-usage', '--enable-webgl', '--use-gl=angle', '--use-angle=swiftshader']
+  args: ['--no-sandbox', '--disable-dev-shm-usage', '--enable-webgl', '--use-gl=angle', '--use-angle=swiftshader', '--autoplay-policy=no-user-gesture-required']
 });
 try {
   const page = await browser.newPage({ viewport: { width: declaredWidth || 1280, height: declaredHeight || 720 }, deviceScaleFactor: 1 });
   page.on('console', message => console.log(`[browser:${message.type()}] ${message.text()}`));
   page.on('pageerror', error => console.log(`[pageerror] ${error.message}`));
   await page.goto('file://' + html, { waitUntil: 'load', timeout: 60000 });
-  await page.waitForTimeout(2000);
+
+  // Tunggu sampe window.frame siap (Three.js dari CDN butuh waktu)
+  try {
+    await page.waitForFunction(() => typeof window.frame === 'function', { timeout: 30000 });
+    console.log('window.frame siap');
+  } catch {
+    console.log('window.frame tidak ketemu, lanjut pake animasi biasa');
+    await page.waitForTimeout(2000);
+  }
 
   const pageInfo = await page.evaluate(() => {
     const valid = (w, h) => Number.isFinite(w) && Number.isFinite(h) && w >= 320 && h >= 320 && w <= 3840 && h <= 3840;
@@ -126,7 +145,17 @@ try {
   console.log(`Detected HTML duration: ${duration.toFixed(3)}s; rendering ${frames} frames at ${fps} FPS (${width}x${height})`);
 
   // Freeze native Web Animations and drive explicit frame(t) timelines at exact timestamps.
-  await page.evaluate(() => document.getAnimations().forEach(animation => animation.pause()));
+  await page.evaluate(() => {
+    document.getAnimations().forEach(animation => animation.pause());
+    const au = document.getElementById('au'); if (au) au.pause();
+    const btn = document.getElementById('snd'); if (btn) btn.remove();
+    const load = document.getElementById('load'); if (load) load.remove();
+    document.body.style.margin = '0';
+    document.body.style.background = '#000';
+    window.requestAnimationFrame = () => 0;
+  });
+  await page.waitForTimeout(200);
+
   const frameDir = path.join(work, 'frames');
   await fs.mkdir(frameDir, { recursive: true });
   for (let i = 0; i < frames; i++) {
@@ -143,11 +172,19 @@ try {
     if (i % (fps * 5) === 0) console.log(`Rendered ${i}/${frames} frames`);
   }
 
-  await exec('ffmpeg', [
-    '-y', '-framerate', String(fps), '-i', path.join(frameDir, 'frame-%06d.png'),
-    '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-movflags', '+faststart',
-    'output/video.mp4'
-  ]);
+  const ffmpegArgs = [
+    '-y', '-framerate', String(fps), '-i', path.join(frameDir, 'frame-%06d.png')
+  ];
+  if (audioFile) ffmpegArgs.push('-i', audioFile);
+  ffmpegArgs.push(
+    '-vf', 'scale=1080:1920:flags=lanczos',
+    '-c:v', 'libx264', '-preset', 'medium', '-crf', '18',
+    '-pix_fmt', 'yuv420p', '-r', String(fps)
+  );
+  if (audioFile) ffmpegArgs.push('-c:a', 'aac', '-b:a', '192k', '-shortest');
+  ffmpegArgs.push('-movflags', '+faststart', 'output/video.mp4');
+
+  await exec('ffmpeg', ffmpegArgs);
   console.log('MP4 ready: output/video.mp4');
 } finally {
   await browser.close();
