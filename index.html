@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>AlyzTheAnimasi</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main class="shell">
+<header class="top">
+  <a class="brand" href="#"><span class="brand-mark">A</span><span>AlyzTheAnimasi</span></a>
+</header>
+<section class="workspace glass">
+  <label class="drop" id="drop">
+    <input id="file" type="file" accept=".html,.htm,.zip,text/html,application/zip">
+    <span class="upload-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 16v4h16v-4"/></svg></span>
+    <b id="file-title">Pilih atau jatuhkan file HTML / ZIP</b>
+    <small id="file-sub">Maks. 50 MB</small>
+  </label>
+  <div class="duration">
+    <label for="duration">Durasi (detik)</label>
+    <input id="duration" type="number" min="1" max="180" value="10">
+  </div>
+  <button id="build" class="build"><span>Build MP4</span><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+</section>
+<section class="glass activity">
+  <div class="activity-head"><h2>Proses</h2><span id="state" class="state">IDLE</span></div>
+  <div class="progress"><span id="progress"></span></div>
+  <pre id="logs" aria-live="polite"></pre>
+  <a id="github-run" class="download" href="#" target="_blank" rel="noopener" hidden>Buka GitHub Actions <span>↗</span></a>
+</section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

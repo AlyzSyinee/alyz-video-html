@@ -1,0 +1,17 @@
+{
+  "functions": {
+    "api/*.js": {
+      "maxDuration": 60
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/build",
+      "destination": "/api/build"
+    },
+    {
+      "source": "/api/status",
+      "destination": "/api/status"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--line:rgba(255,255,255,.12);--muted:#888;--white:#f5f5f5}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#303030 0,#111 38%,#080808 78%);color:var(--white);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,sans-serif}
+.shell{width:min(760px,calc(100% - 36px));margin:auto}
+.top{height:82px;display:flex;align-items:center;border-bottom:1px solid var(--line)}
+.brand{display:flex;gap:12px;align-items:center;color:#fff;text-decoration:none;font-size:15px;font-weight:700;letter-spacing:-.3px}
+.brand-mark{width:36px;height:36px;border:1px solid #555;border-radius:12px;display:grid;place-items:center;font-size:18px;background:linear-gradient(145deg,#333,#101010);box-shadow:inset 0 1px #ffffff20}
+.glass{background:linear-gradient(135deg,rgba(255,255,255,.085),rgba(255,255,255,.025));border:1px solid var(--line);box-shadow:0 24px 80px #0008,inset 0 1px #ffffff12;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-radius:22px}
+.workspace,.activity{padding:24px;margin:28px 0}
+.drop{min-height:190px;border:1px dashed #555;border-radius:15px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;background:#ffffff05;cursor:pointer;transition:.2s}
+.drop:hover,.drop.over{border-color:#ddd;background:#ffffff0a}
+.drop input{display:none}
+.upload-icon{width:40px;height:40px;border:1px solid #444;border-radius:12px;display:grid;place-items:center;color:#ccc}
+.upload-icon svg,.build svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.drop b{font-size:13px;font-weight:500}
+.drop small{font-size:10px;color:#777}
+.duration{margin-top:20px;display:flex;align-items:center;justify-content:space-between;color:#aaa;font-size:12px}
+.duration input{width:110px;height:40px;padding:0 12px;color:#eee;background:#111;border:1px solid #373737;border-radius:10px;font:inherit;outline:none}
+.build{height:48px;margin-top:20px;padding:0 18px 0 20px;border:1px solid #eee;border-radius:11px;background:#eee;color:#111;font-size:12px;font-weight:700;display:flex;align-items:center;gap:30px;cursor:pointer;transition:.2s}
+.build:hover{background:#fff;transform:translateY(-1px)}
+.build:disabled{opacity:.45;cursor:wait;transform:none}
+.activity{padding-bottom:22px}
+.activity-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.activity-head h2{font-size:13px;margin:0;font-weight:600}
+.state{font-size:9px;letter-spacing:1.5px;color:#aaa}
+.progress{height:2px;background:#303030;border-radius:5px;margin-bottom:14px;overflow:hidden}
+.progress span{display:block;width:0;height:100%;background:#eee;transition:width .4s}
+pre{white-space:pre-wrap;overflow:auto;max-height:270px;min-height:24px;margin:0;padding:12px;border-radius:10px;background:#08080899;border:1px solid #ffffff0b;color:#aaa;font:11px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace}
+.download{display:flex;margin-top:14px;padding:14px 16px;border:1px solid #666;border-radius:10px;color:#fff;text-decoration:none;font-size:12px;justify-content:space-between}
+.download:hover{background:#ffffff12}
+@media(max-width:600px){.workspace,.activity{padding:18px}.shell{width:min(100% - 28px,760px)}}
