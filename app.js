@@ -49,8 +49,6 @@ async function poll(id) {
 $('build').addEventListener('click', async () => {
   if (active) return;
   if (!selected) return log('Pilih file HTML atau ZIP terlebih dahulu.');
-  const duration = Number($('duration').value);
-  if (!Number.isInteger(duration) || duration < 1 || duration > 180) return log('Durasi harus 1–180 detik.');
   active = true;
   $('build').disabled = true;
   $('github-run').hidden = true;
@@ -59,7 +57,6 @@ $('build').addEventListener('click', async () => {
   try {
     const form = new FormData();
     form.append('file', selected);
-    form.append('duration', String(duration));
     const response = await fetch('/api/build', { method: 'POST', body: form });
     const data = await response.json();
     if (!response.ok) throw Error(data.error || 'Gagal memulai build.');

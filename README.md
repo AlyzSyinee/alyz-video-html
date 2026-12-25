@@ -14,10 +14,10 @@ Web uploader untuk mengubah HTML/Three.js/WebGL menjadi MP4 menggunakan GitHub A
 - HTML mandiri `.html` / `.htm`, atau ZIP yang berisi `index.html` (boleh berada di subfolder).
 - Asset relatif di dalam ZIP didukung.
 - HTML yang mengambil asset eksternal memerlukan koneksi internet yang tersedia pada runner.
-- Render memakai ukuran canvas/video/SVG yang terdeteksi dari HTML (fallback 1280×720), 30 FPS, dan Chromium/Playwright + FFmpeg. Durasi maksimum 180 detik, ukuran file sumber maksimum 50 MB.
+- Render memakai ukuran yang dideklarasikan di HTML (misalnya W/H atau canvas), 30 FPS, dan durasi yang dibaca otomatis dari timeline HTML. Jika tidak ada durasi timeline yang dikenali, renderer memakai durasi video/animasi yang terdeteksi; fallback 10 detik. Ukuran file sumber maksimum 50 MB.
 
 ## Download hasil
 Setelah build selesai, buka tautan GitHub Actions yang muncul di halaman. Di halaman run GitHub, unduh artifact bernama `alyz-video` dari bagian Artifacts. Tidak ada endpoint download manual di Vercel.
 
 ## Catatan kompatibilitas
-Renderer merekam tampilan halaman secara real-time. Animasi CSS/Three.js biasa akan berjalan, tetapi audio, input interaktif, WebGL tertentu, dan konten yang bergantung pada gesture pengguna mungkin perlu disesuaikan. Ukuran output mengikuti ukuran konten yang terdeteksi dari HTML.
+Renderer memajukan timeline `window.frame(t)` secara langsung jika HTML menyediakan fungsi tersebut; durasi mengikuti nilai timeline HTML seperti `TL.T.total`. Untuk animasi browser standar, durasi video/animasi yang terdeteksi dipakai sebagai acuan.
