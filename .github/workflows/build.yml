@@ -1,1 +1,40 @@
-
+name: Build HTML to MP4
+run-name: Alyz Build ${{ inputs.request_id }}
+on:
+  workflow_dispatch:
+    inputs:
+      request_id: { description: Build request ID, required: true, type: string }
+      source_path: { description: Uploaded source path, required: true, type: string }
+      duration: { description: Duration seconds, required: true, type: string }
+permissions:
+  contents: read
+  actions: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Install dependencies
+        run: npm install
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Render uploaded HTML
+        env:
+          SOURCE_PATH: ${{ inputs.source_path }}
+          FPS: 30
+          DURATION: ${{ inputs.duration }}
+        run: node render.js
+      - name: Upload MP4 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: alyz-video
+          path: output/video.mp4
+          if-no-files-found: error
+          retention-days: 7
