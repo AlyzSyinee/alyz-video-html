@@ -1,1 +1,5 @@
-
+node_modules/
+.render-work/
+output/
+incoming/
+.env
